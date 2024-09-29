@@ -1,7 +1,8 @@
 package models
 
 const (
-	TblNameDictionary      = "tbl_burmese_dictionary"
-	TblNameDictionaryIndex = "tbl_dictionary_index"
-	TblNameWordSynonym     = "tbl_synonym"
+	TblWordDefinition       = "tbl_word_definition"
+	TblNameWordPrefixIndex  = "tbl_word_prefix_index"
+	TblNameWordSynonym      = "tbl_synonym"
+	TblNameSourceDictionary = "dictionary"
 )
