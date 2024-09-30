@@ -21,7 +21,7 @@ func (d WordDefinition) Insert(ctx context.Context, wordDefinition *models.WordD
 
 func (d WordDefinition) GetById(ctx context.Context, id uint64) (*models.WordDefinition, error) {
 	wordDefinition := &models.WordDefinition{Id: id}
-	result := d.db.WithContext(ctx).First(wordDefinition, id)
+	result := d.db.WithContext(ctx).First(wordDefinition)
 	if err := result.Error; err != nil {
 		return nil, err
 	}
@@ -29,12 +29,14 @@ func (d WordDefinition) GetById(ctx context.Context, id uint64) (*models.WordDef
 	return wordDefinition, nil
 }
 
-func (d WordDefinition) GetByWord(ctx context.Context, word string) (*models.WordDefinition, error) {
-	wordDefinition := &models.WordDefinition{Word: word}
-	result := d.db.WithContext(ctx).First(wordDefinition, wordDefinition)
+func (d WordDefinition) GetByWord(ctx context.Context, word string) ([]*models.WordDefinition, error) {
+	wordDefinitions := make([]*models.WordDefinition, 0)
+	result := d.db.WithContext(ctx).
+		Where("word = ?", word).
+		Find(&wordDefinitions)
 	if err := result.Error; err != nil {
 		return nil, err
 	}
 
-	return wordDefinition, nil
+	return wordDefinitions, nil
 }
