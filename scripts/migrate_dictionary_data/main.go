@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"errors"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 	"lexinow/internal/dataaccess/db"
@@ -50,16 +49,13 @@ func main() {
 		}
 
 		for _, sourceWordDef := range sourceWordDefs {
-			_, err := destDM.GetByWord(ctx, sourceWordDef.Word)
-			if errors.Is(err, gorm.ErrRecordNotFound) {
-				if err := destDM.Insert(ctx, &models.WordDefinition{
-					Word:       sourceWordDef.Word,
-					Title:      sourceWordDef.Title,
-					Definition: sourceWordDef.Definition,
-					Synonyms:   sourceWordDef.Synonyms(),
-				}); err != nil {
-					panic(err)
-				}
+			if err := destDM.Insert(ctx, &models.WordDefinition{
+				Word:       sourceWordDef.Word,
+				Title:      sourceWordDef.Title,
+				Definition: sourceWordDef.Definition,
+				Synonyms:   sourceWordDef.Synonyms(),
+			}); err != nil {
+				panic(err)
 			}
 		}
 
