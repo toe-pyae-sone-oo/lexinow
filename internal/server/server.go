@@ -33,7 +33,15 @@ func New(cfg *Config, handler *dictservice.Handler) *Server {
 
 func (s *Server) Run() error {
 	r := gin.Default()
-	r.GET("/word-definition", dictservice.GetWordDefinitions(s.handler))
-	r.GET("/search", dictservice.SearchWords(s.handler))
+
+	v1 := r.Group("/v1")
+	{
+		word := v1.Group("/word")
+		{
+			word.GET("/definition", dictservice.GetWordDefinitions(s.handler))
+			word.GET("/search", dictservice.SearchWords(s.handler))
+		}
+	}
+
 	return r.Run(s.cfg.GetServerAddress())
 }
