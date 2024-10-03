@@ -13,9 +13,7 @@ type Handler struct {
 	dictModule DictModule
 }
 
-func NewHandler(
-	dictModule DictModule,
-) *Handler {
+func NewHandler(dictModule DictModule) *Handler {
 	return &Handler{
 		dictModule: dictModule,
 	}

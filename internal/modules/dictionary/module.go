@@ -15,9 +15,7 @@ type Module struct {
 	wordDefinitionDM WordDefinitionDM
 }
 
-func New(
-	wordDefinitionDM WordDefinitionDM,
-) *Module {
+func New(wordDefinitionDM WordDefinitionDM) *Module {
 	return &Module{
 		wordDefinitionDM: wordDefinitionDM,
 	}

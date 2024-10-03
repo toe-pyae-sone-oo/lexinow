@@ -28,7 +28,7 @@ func init() {
 		Username:     "root",
 		Password:     "",
 		Host:         "localhost",
-		Port:         "3306",
+		Port:         3306,
 		DatabaseName: "dictionary_db",
 	})
 	if err != nil {
