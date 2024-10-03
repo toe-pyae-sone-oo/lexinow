@@ -1,6 +1,6 @@
 CREATE TABLE tbl_word_prefix_index(
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    prefix CHAR(10) NOT NULL,
+    prefix CHAR(100) NOT NULL,
     word CHAR(100) NOT NULL,
     created_at BIGINT NOT NULL,
     updated_at BIGINT NOT NULL,

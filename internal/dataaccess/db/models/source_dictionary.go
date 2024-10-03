@@ -25,3 +25,11 @@ func (d SourceWordDefinition) Synonyms() types.StringArray {
 	}
 	return synonyms
 }
+
+func (d SourceWordDefinition) GenerateWordPrefixes() []string {
+	var prefixes []string
+	for i := 1; i <= len(d.Word); i++ {
+		prefixes = append(prefixes, d.Word[:i])
+	}
+	return prefixes
+}
