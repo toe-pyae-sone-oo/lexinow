@@ -24,7 +24,8 @@ func initializeServer() (*server.Server, error) {
 		return nil, err
 	}
 	wordDefinition := dm.NewWordDefinition(gormDB)
-	module := dictionary.New(wordDefinition)
+	wordPrefixIndex := dm.NewWordPrefixIndex(gormDB)
+	module := dictionary.New(wordDefinition, wordPrefixIndex)
 	handler := dictionary2.NewHandler(module)
 	serverServer := server.New(config, handler)
 	return serverServer, nil

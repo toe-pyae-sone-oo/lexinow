@@ -35,8 +35,10 @@ func initializeServer() (*server.Server, error) {
 		db.ConnectDB,
 
 		dm.NewWordDefinition,
+		dm.NewWordPrefixIndex,
 
 		wire.Bind(new(dictmod.WordDefinitionDM), new(*dm.WordDefinition)),
+		wire.Bind(new(dictmod.WordPrefixIndexDM), new(*dm.WordPrefixIndex)),
 		dictmod.New,
 
 		wire.Bind(new(dictservice.DictModule), new(*dictmod.Module)),

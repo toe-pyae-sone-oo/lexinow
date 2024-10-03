@@ -11,13 +11,19 @@ type WordDefinitionDM interface {
 	GetByWord(ctx context.Context, word string) ([]*models.WordDefinition, error)
 }
 
-type Module struct {
-	wordDefinitionDM WordDefinitionDM
+type WordPrefixIndexDM interface {
+	GetWordsByPrefix(ctx context.Context, prefix string, limit int) ([]*models.WordPrefixIndex, error)
 }
 
-func New(wordDefinitionDM WordDefinitionDM) *Module {
+type Module struct {
+	wordDefinitionDM  WordDefinitionDM
+	wordPrefixIndexDM WordPrefixIndexDM
+}
+
+func New(wordDefinitionDM WordDefinitionDM, wordPrefixIndexDM WordPrefixIndexDM) *Module {
 	return &Module{
-		wordDefinitionDM: wordDefinitionDM,
+		wordDefinitionDM:  wordDefinitionDM,
+		wordPrefixIndexDM: wordPrefixIndexDM,
 	}
 }
 
@@ -28,4 +34,17 @@ func (m *Module) GetWordDefinitions(ctx context.Context, word string) ([]*dto.Wo
 	}
 
 	return sliceutil.Map(wordDefinitions, dto.NewWordDefinitionFromModel), nil
+}
+
+func (m *Module) SearchWordsByPrefix(ctx context.Context, prefix string, limit int) ([]string, error) {
+	wordPrefixIndexes, err := m.wordPrefixIndexDM.GetWordsByPrefix(ctx, prefix, limit)
+	if err != nil {
+		return nil, err
+	}
+
+	words := sliceutil.Map(wordPrefixIndexes, func(src *models.WordPrefixIndex) string {
+		return src.Word
+	})
+
+	return sliceutil.FilterDuplicates(words), nil
 }

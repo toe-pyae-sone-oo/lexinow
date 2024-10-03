@@ -32,3 +32,17 @@ func (i WordPrefixIndex) Exists(ctx context.Context, prefix string, word string)
 
 	return result.RowsAffected > 0, nil
 }
+
+func (i WordPrefixIndex) GetWordsByPrefix(ctx context.Context, prefix string, limit int) ([]*models.WordPrefixIndex, error) {
+	prefixes := make([]*models.WordPrefixIndex, 0)
+	result := i.db.WithContext(ctx).
+		Where("prefix = ?", prefix).
+		Order("word asc").
+		Limit(limit).
+		Find(&prefixes)
+	if err := result.Error; err != nil {
+		return nil, err
+	}
+
+	return prefixes, nil
+}
