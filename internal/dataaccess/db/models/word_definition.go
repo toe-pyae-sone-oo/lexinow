@@ -1,6 +1,8 @@
 package models
 
-import "lexinow/internal/dataaccess/db/types"
+import (
+	"lexinow/internal/dataaccess/db/types"
+)
 
 type WordDefinition struct {
 	Id         uint64 `gorm:"primaryKey"`
