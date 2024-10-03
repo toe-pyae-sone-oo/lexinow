@@ -21,9 +21,16 @@ func (s *StringArray) Scan(_ context.Context, _ *schema.Field, _ reflect.Value, 
 		return nil
 	}
 
-	srcInStr, ok := dbValue.(string)
-	if !ok {
-		return errors.New("invalid type, expected string")
+	var srcInStr string
+	switch v := dbValue.(type) {
+	case string:
+		srcInStr = v
+
+	case []byte:
+		srcInStr = string(v)
+
+	default:
+		return errors.New("unexpected type")
 	}
 
 	for _, e := range strings.Split(srcInStr, ",") {
