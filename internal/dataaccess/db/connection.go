@@ -7,14 +7,14 @@ import (
 )
 
 const (
-	dbDNSTmpl = "%s:%s@tcp(%s:%s)/%s"
+	dbDNSTmpl = "%s:%s@tcp(%s:%d)/%s"
 )
 
 type DatabaseConfig struct {
 	Username     string
 	Password     string
 	Host         string
-	Port         string
+	Port         int
 	DatabaseName string
 }
 
