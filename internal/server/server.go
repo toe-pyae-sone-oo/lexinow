@@ -39,7 +39,7 @@ func (s *Server) Run() error {
 		word := v1.Group("/word")
 		{
 			word.GET("/definition", dictservice.GetWordDefinitions(s.handler))
-			word.GET("/search", dictservice.SearchWords(s.handler))
+			word.GET("/search", dictservice.SearchWordsByPrefix(s.handler))
 		}
 	}
 

@@ -28,7 +28,7 @@ func GetWordDefinitions(handler *Handler) gin.HandlerFunc {
 	}
 }
 
-func SearchWords(handler *Handler) gin.HandlerFunc {
+func SearchWordsByPrefix(handler *Handler) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		req := new(SearchWordsRequest)
 		if err := c.ShouldBindQuery(req); err != nil {
