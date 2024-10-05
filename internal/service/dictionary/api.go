@@ -1,18 +1,12 @@
 package dictionary
 
 import (
-	"context"
 	"github.com/gin-gonic/gin"
 	"lexinow/internal/modules/api"
 	"net/http"
 )
 
-type handler interface {
-	GetWordDefinitions(ctx context.Context, req *GetWordDefinitionsRequest) (*GetWordDefinitionsResponse, error)
-	SearchWords(ctx context.Context, req *SearchWordsRequest) (*SearchWordsResponse, error)
-}
-
-func GetWordDefinitions(handler handler) gin.HandlerFunc {
+func GetWordDefinitions(handler *Handler) gin.HandlerFunc {
 	return func(ctx *gin.Context) {
 		req := new(GetWordDefinitionsRequest)
 		if err := ctx.ShouldBindQuery(req); err != nil {
@@ -34,7 +28,7 @@ func GetWordDefinitions(handler handler) gin.HandlerFunc {
 	}
 }
 
-func SearchWords(handler handler) gin.HandlerFunc {
+func SearchWords(handler *Handler) gin.HandlerFunc {
 	return func(ctx *gin.Context) {
 		req := new(SearchWordsRequest)
 		if err := ctx.ShouldBindQuery(req); err != nil {
