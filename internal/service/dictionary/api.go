@@ -7,45 +7,45 @@ import (
 )
 
 func GetWordDefinitions(handler *Handler) gin.HandlerFunc {
-	return func(ctx *gin.Context) {
+	return func(c *gin.Context) {
 		req := new(GetWordDefinitionsRequest)
-		if err := ctx.ShouldBindQuery(req); err != nil {
-			ctx.JSON(http.StatusBadRequest, api.Response{
+		if err := c.ShouldBindQuery(req); err != nil {
+			c.JSON(http.StatusBadRequest, api.Response{
 				Message: err.Error(),
 			})
 			return
 		}
 
-		resp, err := handler.GetWordDefinitions(ctx, req)
+		resp, err := handler.GetWordDefinitions(c, req)
 		if err != nil {
-			ctx.JSON(http.StatusInternalServerError, api.Response{
+			c.JSON(http.StatusInternalServerError, api.Response{
 				Message: err.Error(),
 			})
 			return
 		}
 
-		ctx.JSON(http.StatusOK, resp)
+		c.JSON(http.StatusOK, resp)
 	}
 }
 
 func SearchWords(handler *Handler) gin.HandlerFunc {
-	return func(ctx *gin.Context) {
+	return func(c *gin.Context) {
 		req := new(SearchWordsRequest)
-		if err := ctx.ShouldBindQuery(req); err != nil {
-			ctx.JSON(http.StatusBadRequest, api.Response{
+		if err := c.ShouldBindQuery(req); err != nil {
+			c.JSON(http.StatusBadRequest, api.Response{
 				Message: err.Error(),
 			})
 			return
 		}
 
-		resp, err := handler.SearchWords(ctx, req)
+		resp, err := handler.SearchWords(c, req)
 		if err != nil {
-			ctx.JSON(http.StatusInternalServerError, api.Response{
+			c.JSON(http.StatusInternalServerError, api.Response{
 				Message: err.Error(),
 			})
 			return
 		}
 
-		ctx.JSON(http.StatusOK, resp)
+		c.JSON(http.StatusOK, resp)
 	}
 }
