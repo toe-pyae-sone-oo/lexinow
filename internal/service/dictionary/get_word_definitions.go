@@ -33,7 +33,7 @@ type SearchWordsResponse struct {
 	Words []string `json:"words"`
 }
 
-func (h *Handler) SearchWordsByPrefix(ctx context.Context, req *SearchWordsRequest) (*SearchWordsResponse, error) {
+func (h *Handler) SearchWords(ctx context.Context, req *SearchWordsRequest) (*SearchWordsResponse, error) {
 	words, err := h.dictModule.SearchWordsByPrefix(ctx, req.Prefix, req.Limit)
 	if err != nil {
 		return nil, err
