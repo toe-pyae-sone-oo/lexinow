@@ -5,6 +5,7 @@ import (
 	"lexinow/internal/dataaccess/db/models"
 	"lexinow/internal/dto"
 	"lexinow/internal/utils/sliceutil"
+	"strings"
 )
 
 type WordDefinitionDM interface {
@@ -28,6 +29,10 @@ func New(wordDefinitionDM WordDefinitionDM, wordPrefixIndexDM WordPrefixIndexDM)
 }
 
 func (m *Module) GetWordDefinitions(ctx context.Context, word string) ([]*dto.WordDefinition, error) {
+	if strings.TrimSpace(word) == "" {
+		return nil, nil
+	}
+
 	wordDefinitions, err := m.wordDefinitionDM.GetByWord(ctx, word)
 	if err != nil {
 		return nil, err
@@ -37,6 +42,10 @@ func (m *Module) GetWordDefinitions(ctx context.Context, word string) ([]*dto.Wo
 }
 
 func (m *Module) SearchWordsByPrefix(ctx context.Context, prefix string, limit int) ([]string, error) {
+	if strings.TrimSpace(prefix) == "" {
+		return nil, nil
+	}
+
 	wordPrefixIndexes, err := m.wordPrefixIndexDM.GetWordsByPrefix(ctx, prefix, limit)
 	if err != nil {
 		return nil, err
