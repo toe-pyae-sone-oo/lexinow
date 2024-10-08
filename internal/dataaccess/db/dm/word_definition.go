@@ -2,15 +2,15 @@ package dm
 
 import (
 	"context"
-	"gorm.io/gorm"
+	"lexinow/internal/dataaccess/db"
 	"lexinow/internal/dataaccess/db/models"
 )
 
 type WordDefinition struct {
-	db *gorm.DB
+	db *db.Dictionary
 }
 
-func NewWordDefinition(db *gorm.DB) *WordDefinition {
+func NewWordDefinition(db *db.Dictionary) *WordDefinition {
 	return &WordDefinition{db: db}
 }
 

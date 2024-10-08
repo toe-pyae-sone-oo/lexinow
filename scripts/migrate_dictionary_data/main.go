@@ -24,7 +24,7 @@ func init() {
 		panic(err)
 	}
 
-	destDB, err := db.ConnectDB(db.DatabaseConfig{
+	destDB, err := db.ConnectDB(db.Config{
 		Username:     "root",
 		Password:     "",
 		Host:         "localhost",
@@ -36,7 +36,7 @@ func init() {
 	}
 
 	sourceDM = dm.NewSourceWordDefinition(sourceDB)
-	destDM = dm.NewWordDefinition(destDB)
+	destDM = dm.NewWordDefinition(&db.Dictionary{DB: destDB})
 }
 
 func main() {

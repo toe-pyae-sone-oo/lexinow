@@ -7,10 +7,11 @@
 package main
 
 import (
-	"lexinow/internal/dataaccess/db"
 	"lexinow/internal/dataaccess/db/dm"
+	"lexinow/internal/modules/account"
 	"lexinow/internal/modules/dictionary"
 	"lexinow/internal/server"
+	account2 "lexinow/internal/service/account"
 	dictionary2 "lexinow/internal/service/dictionary"
 )
 
@@ -18,34 +19,21 @@ import (
 
 func initializeServer() (*server.Server, error) {
 	config := provideServerConfig()
-	databaseConfig := provideDictDBConfig()
-	gormDB, err := db.ConnectDB(databaseConfig)
+	dbDictionary, err := provideDictionaryDB()
 	if err != nil {
 		return nil, err
 	}
-	wordDefinition := dm.NewWordDefinition(gormDB)
-	wordPrefixIndex := dm.NewWordPrefixIndex(gormDB)
+	wordDefinition := dm.NewWordDefinition(dbDictionary)
+	wordPrefixIndex := dm.NewWordPrefixIndex(dbDictionary)
 	module := dictionary.New(wordDefinition, wordPrefixIndex)
 	handler := dictionary2.NewHandler(module)
-	serverServer := server.New(config, handler)
+	dbAccount, err := provideAccountDB()
+	if err != nil {
+		return nil, err
+	}
+	dmAccount := dm.NewAccount(dbAccount)
+	accountModule := account.New(dmAccount)
+	accountHandler := account2.NewHandler(accountModule)
+	serverServer := server.New(config, handler, accountHandler)
 	return serverServer, nil
-}
-
-// wire.go:
-
-func provideDictDBConfig() db.DatabaseConfig {
-	return db.DatabaseConfig{
-		Username:     "root",
-		Password:     "",
-		Host:         "localhost",
-		Port:         3306,
-		DatabaseName: "dictionary_db",
-	}
-}
-
-func provideServerConfig() *server.Config {
-	return &server.Config{
-		Host: "localhost",
-		Port: 8080,
-	}
 }

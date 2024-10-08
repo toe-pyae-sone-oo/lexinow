@@ -2,15 +2,15 @@ package dm
 
 import (
 	"context"
-	"gorm.io/gorm"
+	"lexinow/internal/dataaccess/db"
 	"lexinow/internal/dataaccess/db/models"
 )
 
 type WordPrefixIndex struct {
-	db *gorm.DB
+	db *db.Dictionary
 }
 
-func NewWordPrefixIndex(db *gorm.DB) *WordPrefixIndex {
+func NewWordPrefixIndex(db *db.Dictionary) *WordPrefixIndex {
 	return &WordPrefixIndex{
 		db: db,
 	}

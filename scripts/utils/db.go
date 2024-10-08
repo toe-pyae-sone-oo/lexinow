@@ -22,7 +22,7 @@ var (
 
 func init() {
 	var err error
-	if destDB, err = db.ConnectDB(db.DatabaseConfig{
+	if destDB, err = db.ConnectDB(db.Config{
 		Username:     "root",
 		Password:     "",
 		Host:         "localhost",
@@ -34,9 +34,9 @@ func init() {
 }
 
 func GetWordDefinitionDM() (*dm.WordDefinition, error) {
-	return dm.NewWordDefinition(destDB), nil
+	return dm.NewWordDefinition(&db.Dictionary{DB: destDB}), nil
 }
 
 func GetWordPrefixIndexDM() (*dm.WordPrefixIndex, error) {
-	return dm.NewWordPrefixIndex(destDB), nil
+	return dm.NewWordPrefixIndex(&db.Dictionary{DB: destDB}), nil
 }

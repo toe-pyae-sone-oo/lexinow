@@ -3,6 +3,7 @@ package server
 import (
 	"fmt"
 	"github.com/gin-gonic/gin"
+	accservice "lexinow/internal/service/account"
 	dictservice "lexinow/internal/service/dictionary"
 )
 
@@ -20,14 +21,20 @@ func (c *Config) GetServerAddress() string {
 }
 
 type Server struct {
-	cfg     *Config
-	handler *dictservice.Handler
+	cfg               *Config
+	dictionaryHandler *dictservice.Handler
+	accountHandler    *accservice.Handler
 }
 
-func New(cfg *Config, handler *dictservice.Handler) *Server {
+func New(
+	cfg *Config,
+	dictionaryHandler *dictservice.Handler,
+	accountHandler *accservice.Handler,
+) *Server {
 	return &Server{
-		cfg:     cfg,
-		handler: handler,
+		cfg:               cfg,
+		dictionaryHandler: dictionaryHandler,
+		accountHandler:    accountHandler,
 	}
 }
 
@@ -36,10 +43,15 @@ func (s *Server) Run() error {
 
 	v1 := r.Group("/v1")
 	{
-		word := v1.Group("/word")
+		word := v1.Group("/words")
 		{
-			word.GET("/definition", dictservice.GetWordDefinitions(s.handler))
-			word.GET("/search", dictservice.SearchWords(s.handler))
+			word.GET("/definition", dictservice.GetWordDefinitions(s.dictionaryHandler))
+			word.GET("/search", dictservice.SearchWords(s.dictionaryHandler))
+		}
+
+		account := v1.Group("/accounts")
+		{
+			account.POST("/", accservice.CreateAccount(s.accountHandler))
 		}
 	}
 
