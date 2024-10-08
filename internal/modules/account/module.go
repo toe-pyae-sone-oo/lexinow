@@ -8,6 +8,7 @@ import (
 
 type AccDM interface {
 	Create(ctx context.Context, account *models.Account) error
+	GetByExternalId(ctx context.Context, externalId string) (*models.Account, error)
 }
 
 type Module struct {
@@ -20,7 +21,7 @@ func New(accountDM AccDM) *Module {
 	}
 }
 
-func (m *Module) CreateAccount(ctx context.Context, account *dto.Account) (*dto.CreatedAccountInfo, error) {
+func (m *Module) CreateAccount(ctx context.Context, account *dto.Account) (*dto.Account, error) {
 	newAccount := &models.Account{
 		Username: account.Username,
 		Email:    account.Email,
@@ -29,5 +30,14 @@ func (m *Module) CreateAccount(ctx context.Context, account *dto.Account) (*dto.
 		return nil, err
 	}
 
-	return dto.NewCreatedAccountInfoFromModel(newAccount), nil
+	return dto.NewAccountFromModel(newAccount), nil
+}
+
+func (m *Module) GetAccountByExternalId(ctx context.Context, externalId string) (*dto.Account, error) {
+	account, err := m.accountDM.GetByExternalId(ctx, externalId)
+	if err != nil {
+		return nil, err
+	}
+
+	return dto.NewAccountFromModel(account), nil
 }

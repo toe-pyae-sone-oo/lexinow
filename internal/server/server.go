@@ -52,6 +52,7 @@ func (s *Server) Run() error {
 		account := v1.Group("/accounts")
 		{
 			account.POST("/", accservice.CreateAccount(s.accountHandler))
+			account.GET("/:id", accservice.GetAccount(s.accountHandler))
 		}
 	}
 

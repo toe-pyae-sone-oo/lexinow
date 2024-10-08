@@ -6,7 +6,8 @@ import (
 )
 
 type AccModule interface {
-	CreateAccount(ctx context.Context, account *dto.Account) (*dto.CreatedAccountInfo, error)
+	CreateAccount(ctx context.Context, account *dto.Account) (*dto.Account, error)
+	GetAccountByExternalId(ctx context.Context, externalId string) (*dto.Account, error)
 }
 
 type Handler struct {
