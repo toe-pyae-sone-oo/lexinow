@@ -17,15 +17,18 @@ const (
 	SYSTEM Code = iota
 	// PARAM is a Code of type PARAM.
 	PARAM
+	// PANIC is a Code of type PANIC.
+	PANIC
 )
 
 var ErrInvalidCode = errors.New("not a valid Code")
 
-const _CodeName = "SYSTEMPARAM"
+const _CodeName = "SYSTEMPARAMPANIC"
 
 var _CodeMap = map[Code]string{
 	SYSTEM: _CodeName[0:6],
 	PARAM:  _CodeName[6:11],
+	PANIC:  _CodeName[11:16],
 }
 
 // String implements the Stringer interface.
@@ -44,10 +47,12 @@ func (x Code) IsValid() bool {
 }
 
 var _CodeValue = map[string]Code{
-	_CodeName[0:6]:                   SYSTEM,
-	strings.ToLower(_CodeName[0:6]):  SYSTEM,
-	_CodeName[6:11]:                  PARAM,
-	strings.ToLower(_CodeName[6:11]): PARAM,
+	_CodeName[0:6]:                    SYSTEM,
+	strings.ToLower(_CodeName[0:6]):   SYSTEM,
+	_CodeName[6:11]:                   PARAM,
+	strings.ToLower(_CodeName[6:11]):  PARAM,
+	_CodeName[11:16]:                  PANIC,
+	strings.ToLower(_CodeName[11:16]): PANIC,
 }
 
 // ParseCode attempts to convert a string to a Code.

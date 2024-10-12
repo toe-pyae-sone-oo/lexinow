@@ -57,7 +57,7 @@ func panicRecovery(f handlerFunc) handlerFunc {
 					zap.Any("cause", r),
 				).Error("recovered from panic")
 
-				err = errz.New(errz.SYSTEM, "something went wrong")
+				err = errz.New(errz.PANIC, "something went wrong")
 			}
 		}()
 
