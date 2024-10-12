@@ -1,6 +1,8 @@
-package account
+package service
 
-import "context"
+import (
+	"context"
+)
 
 type GetAccountRequest struct {
 	Id string `uri:"id" binding:"required"`

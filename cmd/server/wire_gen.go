@@ -11,8 +11,7 @@ import (
 	"lexinow/internal/modules/account"
 	"lexinow/internal/modules/dictionary"
 	"lexinow/internal/server"
-	account2 "lexinow/internal/service/account"
-	dictionary2 "lexinow/internal/service/dictionary"
+	"lexinow/internal/service"
 )
 
 // Injectors from wire.go:
@@ -26,14 +25,14 @@ func initializeServer() (*server.Server, error) {
 	wordDefinition := dm.NewWordDefinition(dbDictionary)
 	wordPrefixIndex := dm.NewWordPrefixIndex(dbDictionary)
 	module := dictionary.New(wordDefinition, wordPrefixIndex)
-	handler := dictionary2.NewHandler(module)
 	dbAccount, err := provideAccountDB()
 	if err != nil {
 		return nil, err
 	}
 	dmAccount := dm.NewAccount(dbAccount)
 	accountModule := account.New(dmAccount)
-	accountHandler := account2.NewHandler(accountModule)
-	serverServer := server.New(config, handler, accountHandler)
+	handler := service.NewHandler(module, accountModule)
+	handlerAdapter := server.NewHandlerAdapter(handler)
+	serverServer := server.New(config, handlerAdapter)
 	return serverServer, nil
 }
