@@ -34,6 +34,8 @@ func requestAndResponseLogger(f handlerFunc) handlerFunc {
 func requestIdInjector(f handlerFunc) handlerFunc {
 	return func(c *gin.Context, req interface{}, resp interface{}) error {
 		ctxutil.InjectRequestIdIntoContext(c)
+		logging.InjectRequestIdIntoDefaultLogger(c, ctxutil.GetRequestIdFromContext(c))
+		c.Header("request-id", ctxutil.GetRequestIdFromContext(c))
 		return f(c, req, resp)
 	}
 }
@@ -68,8 +70,8 @@ func ProvideMiddlewares() []middlewareFunc {
 		// executed last
 		requestAndResponseLogger,
 		panicRecovery,
-		loggerInjector,
 		requestIdInjector,
+		loggerInjector,
 		// executed first
 	}
 }

@@ -4,7 +4,6 @@ import (
 	"context"
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
-	"lexinow/internal/utils/ctxutil"
 	"sync"
 )
 
@@ -30,10 +29,13 @@ func getDefaultLogger() *zap.Logger {
 }
 
 func InjectDefaultLoggerIntoContext(c *gin.Context) {
-	logger := getDefaultLogger().With(
-		zap.String("request_id", ctxutil.GetRequestIdFromContext(c)),
-	)
-	c.Set(ctxKeyDefaultLogger, logger)
+	c.Set(ctxKeyDefaultLogger, getDefaultLogger())
+}
+
+func InjectRequestIdIntoDefaultLogger(c *gin.Context, requestId string) {
+	c.Set(ctxKeyDefaultLogger, DefaultLoggerFromContext(c).With(
+		zap.String("request_id", requestId),
+	))
 }
 
 func DefaultLoggerFromContext(ctx context.Context) *zap.Logger {
