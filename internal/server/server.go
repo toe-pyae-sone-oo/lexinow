@@ -49,14 +49,14 @@ func (s *Server) Run() error {
 	{
 		word := v1.Group("/words")
 		{
-			word.GET("/definition", s.providerHandler(
+			word.GET("/definition", s.provideHandler(
 				s.handler.GetWordDefinitions,
 				(*gin.Context).ShouldBindQuery,
 				new(service.GetWordDefinitionsRequest),
 				new(service.GetWordDefinitionsResponse),
 			))
 
-			word.GET("/search", s.providerHandler(
+			word.GET("/search", s.provideHandler(
 				s.handler.SearchWords,
 				(*gin.Context).ShouldBindQuery,
 				new(service.SearchWordsRequest),
@@ -66,14 +66,14 @@ func (s *Server) Run() error {
 
 		account := v1.Group("/accounts")
 		{
-			account.POST("/", s.providerHandler(
+			account.POST("/", s.provideHandler(
 				s.handler.CreateAccount,
 				(*gin.Context).ShouldBindBodyWithJSON,
 				new(service.CreateAccountRequest),
 				new(service.CreateAccountResponse),
 			))
 
-			account.GET("/:id", s.providerHandler(
+			account.GET("/:id", s.provideHandler(
 				s.handler.GetAccount,
 				(*gin.Context).ShouldBindUri,
 				new(service.GetAccountRequest),
@@ -85,7 +85,7 @@ func (s *Server) Run() error {
 	return r.Run(s.cfg.GetServerAddress())
 }
 
-func (s *Server) providerHandler(
+func (s *Server) provideHandler(
 	handle handlerFunc,
 	bind bindReqFunc,
 	req interface{},
@@ -120,4 +120,6 @@ func (s *Server) addMiddleware(middleware middlewareFunc) {
 	s.middlewares = append(s.middlewares, middleware)
 }
 
-func (s *Server) registerMiddlewares() {}
+func (s *Server) registerMiddlewares() {
+
+}
