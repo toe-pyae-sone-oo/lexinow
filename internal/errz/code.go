@@ -3,6 +3,7 @@ package errz
 
 /*
 Code x ENUM(
+SYSTEM
 PARAM
 )
 */
