@@ -68,8 +68,8 @@ func panicRecovery(f handlerFunc) handlerFunc {
 func ProvideMiddlewares() []middlewareFunc {
 	return []middlewareFunc{
 		// executed last
-		requestAndResponseLogger,
 		panicRecovery,
+		requestAndResponseLogger,
 		requestIdInjector,
 		loggerInjector,
 		// executed first
