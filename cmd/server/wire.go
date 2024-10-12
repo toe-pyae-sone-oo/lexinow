@@ -41,6 +41,7 @@ func initializeServer() (*server.Server, error) {
 		server.NewHandlerAdapter,
 
 		provideServerConfig,
+		server.ProvideMiddlewares,
 		server.New,
 	)
 	return &server.Server{}, nil

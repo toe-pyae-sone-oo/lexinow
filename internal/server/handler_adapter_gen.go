@@ -5,8 +5,9 @@
 package server
 
 import (
-	"context"
 	"lexinow/internal/service"
+
+	"github.com/gin-gonic/gin"
 )
 
 type HandlerAdapter struct {
@@ -19,7 +20,7 @@ func NewHandlerAdapter(handler Handler) *HandlerAdapter {
 	}
 }
 
-func (h *HandlerAdapter) CreateAccount(ctx context.Context, req interface{}, resp interface{}) error {
+func (h *HandlerAdapter) CreateAccount(ctx *gin.Context, req interface{}, resp interface{}) error {
 	handlerReq := req.(*service.CreateAccountRequest)
 	handlerResp := resp.(*service.CreateAccountResponse)
 
@@ -35,7 +36,7 @@ func (h *HandlerAdapter) CreateAccount(ctx context.Context, req interface{}, res
 	return nil
 }
 
-func (h *HandlerAdapter) GetAccount(ctx context.Context, req interface{}, resp interface{}) error {
+func (h *HandlerAdapter) GetAccount(ctx *gin.Context, req interface{}, resp interface{}) error {
 	handlerReq := req.(*service.GetAccountRequest)
 	handlerResp := resp.(*service.GetAccountResponse)
 
@@ -51,7 +52,7 @@ func (h *HandlerAdapter) GetAccount(ctx context.Context, req interface{}, resp i
 	return nil
 }
 
-func (h *HandlerAdapter) GetWordDefinitions(ctx context.Context, req interface{}, resp interface{}) error {
+func (h *HandlerAdapter) GetWordDefinitions(ctx *gin.Context, req interface{}, resp interface{}) error {
 	handlerReq := req.(*service.GetWordDefinitionsRequest)
 	handlerResp := resp.(*service.GetWordDefinitionsResponse)
 
@@ -67,7 +68,7 @@ func (h *HandlerAdapter) GetWordDefinitions(ctx context.Context, req interface{}
 	return nil
 }
 
-func (h *HandlerAdapter) SearchWords(ctx context.Context, req interface{}, resp interface{}) error {
+func (h *HandlerAdapter) SearchWords(ctx *gin.Context, req interface{}, resp interface{}) error {
 	handlerReq := req.(*service.SearchWordsRequest)
 	handlerResp := resp.(*service.SearchWordsResponse)
 

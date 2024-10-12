@@ -13,7 +13,7 @@ func NewHandlerAdapter(handler Handler) *HandlerAdapter {
 }
 
 {{range $method := .Interface.Methods}}
-func (h *HandlerAdapter) {{$method.Name}}(ctx context.Context, req interface{}, resp interface{}) error {
+func (h *HandlerAdapter) {{$method.Name}}(ctx *gin.Context, req interface{}, resp interface{}) error {
     {{$req := index $method.Params 1 -}}
     {{$resp := index $method.Results 0 -}}
     handlerReq := req.({{$req.Type}})

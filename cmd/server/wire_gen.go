@@ -33,6 +33,7 @@ func initializeServer() (*server.Server, error) {
 	accountModule := account.New(dmAccount)
 	handler := service.NewHandler(module, accountModule)
 	handlerAdapter := server.NewHandlerAdapter(handler)
-	serverServer := server.New(config, handlerAdapter)
+	v := server.ProvideMiddlewares()
+	serverServer := server.New(config, handlerAdapter, v)
 	return serverServer, nil
 }
