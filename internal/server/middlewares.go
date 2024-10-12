@@ -40,7 +40,7 @@ func requestIdInjector(f handlerFunc) handlerFunc {
 	}
 }
 
-func loggerInjector(f handlerFunc) handlerFunc {
+func logInjector(f handlerFunc) handlerFunc {
 	return func(c *gin.Context, req interface{}, resp interface{}) error {
 		logging.InjectDefaultLoggerIntoContext(c)
 		defer logging.DefaultLoggerFromContext(c).Sync()
@@ -71,7 +71,7 @@ func ProvideMiddlewares() []middlewareFunc {
 		panicRecovery,
 		requestAndResponseLogger,
 		requestIdInjector,
-		loggerInjector,
+		logInjector,
 		// executed first
 	}
 }
