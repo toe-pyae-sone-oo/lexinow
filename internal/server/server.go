@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/gin-gonic/gin"
-	"lexinow/internal/modules/api"
+	"lexinow/internal/api"
 	"lexinow/internal/service"
 	"net/http"
 )
@@ -26,6 +26,8 @@ type handlerFunc func(ctx context.Context, req interface{}, resp interface{}) er
 
 type bindReqFunc func(c *gin.Context, req interface{}) error
 
+type middlewareFunc func(f handlerFunc) handlerFunc
+
 type Server struct {
 	cfg         *Config
 	handler     *HandlerAdapter
@@ -41,6 +43,7 @@ func New(cfg *Config, handler *HandlerAdapter) *Server {
 
 func (s *Server) Run() error {
 	r := gin.Default()
+	s.registerMiddlewares()
 
 	v1 := r.Group("/v1")
 	{
@@ -112,3 +115,9 @@ func (s *Server) providerHandler(
 		c.JSON(http.StatusOK, resp)
 	}
 }
+
+func (s *Server) addMiddleware(middleware middlewareFunc) {
+	s.middlewares = append(s.middlewares, middleware)
+}
+
+func (s *Server) registerMiddlewares() {}

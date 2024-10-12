@@ -16,4 +16,3 @@ func RetrieveErrorInfo(err error) *ErrorInfo {
 		Message: err.Error(),
 	} // TODO: get error info from error
 }
-k
