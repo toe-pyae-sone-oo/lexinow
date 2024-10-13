@@ -107,7 +107,7 @@ func (s *Server) provideHandler(
 			errInfo := api.RetrieveErrorInfo(err)
 			c.JSON(errInfo.Status, api.Response{
 				Message: errInfo.Message,
-				Fields:  errInfo.Fields,
+				Details: errInfo.Details,
 			})
 			return
 		}

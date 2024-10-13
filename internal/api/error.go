@@ -9,7 +9,7 @@ import (
 type ErrorInfo struct {
 	Status  int
 	Message string
-	Fields  map[string]string
+	Details map[string]string
 }
 
 func RetrieveErrorInfo(err error) *ErrorInfo {
@@ -22,13 +22,13 @@ func RetrieveErrorInfo(err error) *ErrorInfo {
 		return &ErrorInfo{
 			Status:  code2Status(errZ.Code()),
 			Message: errZ.Message(),
-			Fields:  errZ.Fields(),
+			Details: errZ.Details(),
 		}
 	}
 
 	return &ErrorInfo{
 		Status:  http.StatusInternalServerError,
 		Message: err.Error(),
-		Fields:  errZ.Fields(),
+		Details: errZ.Details(),
 	}
 }

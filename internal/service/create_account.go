@@ -19,11 +19,11 @@ func (r *CreateAccountRequest) Validate() error {
 	)
 
 	if err := val.And(val.RequiredString(r.Username), val.StringLength(r.Username, usernameMinLength, usernameMaxLength)).Validate(); err != nil {
-		usernameErr = errz.New(errz.PARAM, "username is invalid").WithField("username", err.Error())
+		usernameErr = errz.New(errz.PARAM, "username is invalid").With("username", err.Error())
 	}
 
 	if err := val.And(val.RequiredString(r.Email), val.Email(r.Email)).Validate(); err != nil {
-		emailErr = errz.New(errz.PARAM, "email is invalid").WithField("email", err.Error())
+		emailErr = errz.New(errz.PARAM, "email is invalid").With("email", err.Error())
 	}
 
 	return errz.Merge(usernameErr, emailErr)
