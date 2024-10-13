@@ -21,3 +21,13 @@ func FilterDuplicates[T comparable](slice []T) []T {
 
 	return result
 }
+
+func Filter[T any](slice []T, condition func(t T) bool) []T {
+	res := make([]T, 0)
+	for _, s := range slice {
+		if condition(s) {
+			res = append(res, s)
+		}
+	}
+	return res
+}
