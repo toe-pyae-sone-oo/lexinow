@@ -29,6 +29,6 @@ func RetrieveErrorInfo(err error) *ErrorInfo {
 	return &ErrorInfo{
 		Status:  http.StatusInternalServerError,
 		Message: err.Error(),
-		Details: errZ.Details(),
+		Details: nil,
 	}
 }

@@ -2,9 +2,10 @@ package logging
 
 import (
 	"context"
+	"sync"
+
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
-	"sync"
 )
 
 const (

@@ -49,7 +49,7 @@ func (e *Error) With(key, value string) *Error {
 // joins error messages with separator `|`.
 // combines error details. If they have the same field name, subsequent field name will overwrite former ones.
 // uses the latest error code. By right, all the errors should have the same error code.
-func Merge(errs ...*Error) *Error {
+func Merge(errs ...*Error) error {
 	var combinedErr *Error
 	for _, err := range errs {
 		if err == nil {
@@ -67,5 +67,8 @@ func Merge(errs ...*Error) *Error {
 		}
 	}
 
+	if combinedErr == nil {
+		return nil
+	}
 	return combinedErr
 }
