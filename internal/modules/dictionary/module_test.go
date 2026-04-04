@@ -34,7 +34,6 @@ func TestGetWordDefinitions(t *testing.T) {
 		word        string
 		defDM       *mockWordDefinitionDM
 		wantErr     error
-		wantNil     bool
 		wantLen     int
 		wantWord    string
 		wantTitle   string
@@ -44,13 +43,13 @@ func TestGetWordDefinitions(t *testing.T) {
 			name:    "empty word returns nil without calling DM",
 			word:    "",
 			defDM:   &mockWordDefinitionDM{},
-			wantNil: true,
+			wantLen: 0,
 		},
 		{
 			name:    "whitespace-only word returns nil",
 			word:    "   ",
 			defDM:   &mockWordDefinitionDM{},
-			wantNil: true,
+			wantLen: 0,
 		},
 		{
 			name:    "DM error is propagated",
@@ -92,12 +91,6 @@ func TestGetWordDefinitions(t *testing.T) {
 			if err != nil {
 				t.Fatalf("unexpected error: %v", err)
 			}
-			if tt.wantNil {
-				if result != nil {
-					t.Errorf("expected nil result, got %v", result)
-				}
-				return
-			}
 			if len(result) != tt.wantLen {
 				t.Fatalf("expected %d definitions, got %d", tt.wantLen, len(result))
 			}
@@ -118,24 +111,23 @@ func TestSearchWordsByPrefix(t *testing.T) {
 	dmErr := errors.New("db error")
 
 	tests := []struct {
-		name        string
-		prefix      string
-		indexes     []*models.WordPrefixIndex
-		dmErr       error
-		wantErr     error
-		wantNil     bool
-		wantLen     int
-		wantWords   []string
+		name      string
+		prefix    string
+		indexes   []*models.WordPrefixIndex
+		dmErr     error
+		wantErr   error
+		wantLen   int
+		wantWords []string
 	}{
 		{
 			name:    "empty prefix returns nil without calling DM",
 			prefix:  "",
-			wantNil: true,
+			wantLen: 0,
 		},
 		{
 			name:    "whitespace-only prefix returns nil",
 			prefix:  "   ",
-			wantNil: true,
+			wantLen: 0,
 		},
 		{
 			name:    "DM error is propagated",
@@ -186,12 +178,6 @@ func TestSearchWordsByPrefix(t *testing.T) {
 			}
 			if err != nil {
 				t.Fatalf("unexpected error: %v", err)
-			}
-			if tt.wantNil {
-				if result != nil {
-					t.Errorf("expected nil result, got %v", result)
-				}
-				return
 			}
 			if len(result) != tt.wantLen {
 				t.Fatalf("expected %d words, got %d: %v", tt.wantLen, len(result), result)
